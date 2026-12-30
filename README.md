@@ -32,4 +32,41 @@ The MixedLM, severity, and audio quality analyses read the metadata JSON files d
 
 ## Audio dataset
 
-The [audio dataset on Hugging Face](https://huggingface.co/datasets/sentuLLL/TTFF/tree/main) will be made publicly available upon acceptance.
+The [audio dataset on Hugging Face](https://huggingface.co/datasets/sentuLLL/TTFF/tree/main) is publicly available.
+
+## Speech generators and spoofing detectors
+
+The paired speech experiment uses 10 speech generators and 11 detector checkpoints across eight detector families. Each pair shares a reference recording, generator, and transformation schedule. One clip uses the reference transcript and the other uses novel text from Common Voice.
+
+### Speech generators
+
+The code column identifies the Python package or repository used for inference. The weights column links to the published model or release.
+
+| Generator | Inference code | Model weights |
+| --- | --- | --- |
+| Qwen3-TTS Base | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (`qwen-tts`) | [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) |
+| Chatterbox | [Chatterbox](https://github.com/resemble-ai/chatterbox) (`chatterbox-tts`) | [Chatterbox](https://huggingface.co/ResembleAI/chatterbox) |
+| CosyVoice 3 | [CosyVoice](https://github.com/FunAudioLLM/CosyVoice) (local checkout) | [Fun-CosyVoice3-0.5B-2512](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512) |
+| F5-TTS v1 Base | [F5-TTS](https://github.com/SWivid/F5-TTS) (`f5-tts`) | [F5TTS_v1_Base](https://huggingface.co/SWivid/F5-TTS/tree/main/F5TTS_v1_Base) |
+| YourTTS | [Coqui TTS](https://github.com/idiap/coqui-ai-TTS) (`coqui-tts`) | [YourTTS release](https://github.com/coqui-ai/TTS/releases/tag/v0.10.1_models) |
+| XTTS v2 | [Coqui TTS](https://github.com/idiap/coqui-ai-TTS) (`coqui-tts`) | [XTTS-v2](https://huggingface.co/coqui/XTTS-v2) |
+| StyleTTS2 | [Python package](https://github.com/sidharthrajaram/StyleTTS2) (`styletts2`) and [original project](https://github.com/yl4579/StyleTTS2) | [StyleTTS2-LibriTTS](https://huggingface.co/yl4579/StyleTTS2-LibriTTS) |
+| VoxCPM2 | [VoxCPM](https://github.com/OpenBMB/VoxCPM) (`voxcpm`) | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) |
+| MaskGCT | [Amphion](https://github.com/open-mmlab/Amphion) (local checkout) | [MaskGCT](https://huggingface.co/amphion/MaskGCT) |
+| OpenVoice V2 | [OpenVoice](https://github.com/myshell-ai/OpenVoice) (local checkout) and [MeloTTS](https://github.com/myshell-ai/MeloTTS) (`melotts`) | [OpenVoice V2](https://huggingface.co/myshell-ai/OpenVoiceV2) and [MeloTTS English](https://huggingface.co/myshell-ai/MeloTTS-English-v3) |
+
+### Spoofing detectors
+
+The detector links point to the upstream code repositories. The final column lists the checkpoint filenames used in the paired experiment. RawNet2, AASIST, and ProSDD each use two checkpoints.
+
+| Detector | Upstream code | Checkpoint filenames |
+| --- | --- | --- |
+| RawNet2 | [ASVspoof 2021 baseline](https://github.com/asvspoof-challenge/2021) | `pre_trained_DF_RawNet2.pth`, `RawNet2_Trained2024.pth` |
+| AASIST | [clovaai/aasist](https://github.com/clovaai/aasist) | `AASIST.pth`, `AASIST_Trained2024.pth` |
+| Whisper–MesoNet | [deepfake-whisper-features](https://github.com/piotrkawa/deepfake-whisper-features) | `whisper_mfcc_mesonet_finetuned/weights.pth` |
+| RawBMamba | [RawBMamba](https://github.com/cyjie429/RawBMamba) | `rawbmamba_bset.pt` |
+| HyperPotter | [HyperPotter](https://github.com/HyperPotter/HyperPotter) | `HyperPotter.pth` |
+| XLS-R + SLS | [SLSforASVspoof-2021-DF](https://github.com/QiShanZhang/SLSforASVspoof-2021-DF) | `MMpaper_model.pth` |
+| ProSDD | [ProSDD](https://github.com/ProSDD/codes) | `ProSDD_Trained2019`, `ProSDD_Trained2024` |
+| SONAR-Full | [SONAR](https://github.com/idonithid/SONAR-Audio-DF-Detection) | `sonar_full_xlsr_aasist_eer6.pth` |
+
