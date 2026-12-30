@@ -61,7 +61,7 @@ The detector links point to the upstream code repositories. The final column lis
 
 | Detector | Upstream code | Checkpoint filenames |
 | --- | --- | --- |
-| RawNet2 | [ASVspoof 2021 baseline](https://github.com/asvspoof-challenge/2021) | `pre_trained_DF_RawNet2.pth`, `RawNet2_Trained2024.pth` |
+| RawNet2 | [ASVspoof 2021 DF inference code](https://github.com/asvspoof-challenge/2021/tree/main/DF/Baseline-RawNet2) | ASVspoof 2019 LA training split: `pre_trained_DF_RawNet2.pth`<br>ASVspoof 5 (2024) variant: `RawNet2_Trained2024.pth` |
 | AASIST | [clovaai/aasist](https://github.com/clovaai/aasist) | `AASIST.pth`, `AASIST_Trained2024.pth` |
 | Whisper–MesoNet | [deepfake-whisper-features](https://github.com/piotrkawa/deepfake-whisper-features) | `whisper_mfcc_mesonet_finetuned/weights.pth` |
 | RawBMamba | [RawBMamba](https://github.com/cyjie429/RawBMamba) | `rawbmamba_bset.pt` |
@@ -69,4 +69,3 @@ The detector links point to the upstream code repositories. The final column lis
 | XLS-R + SLS | [SLSforASVspoof-2021-DF](https://github.com/QiShanZhang/SLSforASVspoof-2021-DF) | `MMpaper_model.pth` |
 | ProSDD | [ProSDD](https://github.com/ProSDD/codes) | `ProSDD_Trained2019`, `ProSDD_Trained2024` |
 | SONAR-Full | [SONAR](https://github.com/idonithid/SONAR-Audio-DF-Detection) | `sonar_full_xlsr_aasist_eer6.pth` |
-
